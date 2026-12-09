@@ -27,7 +27,7 @@ try {
     dt.items.add(new File([JSON.stringify({version:1,items:[id]})],"snapshot.json",{type:"application/json"}));
     const input=document.querySelector("#file");input.files=dt.files;input.dispatchEvent(new Event("change"));
   },id);
-  await page.waitForSelector("#inventory input");await page.type("#inventory input","875");
+  await page.waitForSelector("#inventory input");await page.$eval("#inventory input",input=>{input.value="";});await page.type("#inventory input","875");
   assert.match(await page.$eval("#valuation",n=>n.textContent),/875 VP/);
   assert.equal(await page.$eval("#export",n=>n.disabled),false);
   await page.click("#wish"); await page.click("#dream"); await page.click("#compare");

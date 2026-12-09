@@ -18,10 +18,10 @@ See integration.md for the five community references and their limits. Official 
 - Game: VALORANT
 - Request: Production application registration and guidance on authorization for an optional owned-cosmetics integration. Request production RSO only if Riot confirms the approved workflow.
 - Product category: Web application, with an optional Windows companion under review.
-- Product URL: use the final production HTTPS origin and provide /start/, /inventory-checker/, /connect/, /privacy/, /terms/ and /security/ as review URLs.
+- Product URL: https://rangefolio-6ka.pages.dev/. Review https://rangefolio-6ka.pages.dev/start/, https://rangefolio-6ka.pages.dev/inventory-checker/, https://rangefolio-6ka.pages.dev/connect/, https://rangefolio-6ka.pages.dev/privacy/, https://rangefolio-6ka.pages.dev/terms/ and https://rangefolio-6ka.pages.dev/security/.
 - Public source: https://github.com/saadjiskani1/rangefolio
 - Contact: use the project maintainer's verified email and Riot Developer Portal account.
 - Monetization: none. All user features remain free and application code is AGPL-3.0-only.
 - API access currently used for player inventory: none. Request no entitlement scopes or callbacks until Riot identifies a supported integration. When enabled, the approved scopes, redirect URLs and review test flow must be recorded in this application.
-- Ownership: after submission, use the exact text from the portal as RIOT_SITE_VERIFICATION in the private deployment environment. Confirm HTTPS /riot.txt returns those bytes, verify in the portal and remove that file in a follow-up deployment.
+- Ownership: after submission, use the exact text from the portal as RIOT_SITE_VERIFICATION in the private deployment environment. Confirm https://rangefolio-6ka.pages.dev/riot.txt returns those bytes, verify in the portal and remove that file in a follow-up deployment.
 - Provide the current hosted demo and, if useful, the synthetic capture examples in release/screens. Distinguish a self-reported test collection from an authorized live connection.
