@@ -14,7 +14,11 @@ class Audit(HTMLParser):
             url = attrs.get(key, "")
             if url.startswith("/"):
                 assert (site / urlsplit(url).path.lstrip("/")).exists(), url
+google_verification = site.parent / "verification" / "google3469819445fd45e9.html"
+assert (site / google_verification.name).read_bytes() == google_verification.read_bytes()
 for file in site.rglob("*.html"):
+    if file == site / google_verification.name:
+        continue
     parser = Audit()
     parser.headings = 0
     parser.feed(file.read_text(encoding="utf8"))

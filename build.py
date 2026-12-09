@@ -157,6 +157,8 @@ elif (out/"sitemap.xml").exists():
     (out/"sitemap.xml").unlink()
 import shutil
 import zipfile
+google_verification = root / "verification" / "google3469819445fd45e9.html"
+shutil.copyfile(google_verification, out / google_verification.name)
 riot_verification = os.environ.get("RIOT_SITE_VERIFICATION")
 if riot_verification:
     if any(c.isspace() for c in riot_verification):
@@ -169,7 +171,7 @@ shutil.copytree(root/"design",out/"design",dirs_exist_ok=True)
 for asset in ("atmosphere.css","atmosphere.js","locker.css","locker.js","locker-model.js","experience.js","catalog.js","beta.js","social.png","app.js","studio.js","providers.js","community.js","sw.js","style.css","_headers","manifest.json","icon192.png","icon512.png"):
     shutil.copyfile(root/asset,out/asset)
 with zipfile.ZipFile(out/"source.zip","w",zipfile.ZIP_DEFLATED) as archive:
-    sources = """test_locker.mjs atmosphere.py atmosphere.css atmosphere.js locker.py locker.js locker-model.js locker.css experience.py experience.js functions/api/[[route]].js deploy/cloudflare/0001.sql CLOUDFLARE.md catalog.js beta.py beta.js social.png build.py RIOT_APPLICATION.md LAUNCH.md BETA_HOSTING.md refresh_cosmetics.py audit_release.mjs test_distribution.py test_beta.mjs package_review.py release/TEST_RESULTS.md release/audit-package.json release/audit-package-lock.json deploy/nginx.conf deploy/rangefolio.service deploy/release.sh .github/workflows/deploy.yml .github/workflows/refresh.yml studio.py server.py refresh_patches.py refresh_status.py verify.py test_service.py
+    sources = """verification/google3469819445fd45e9.html test_locker.mjs atmosphere.py atmosphere.css atmosphere.js locker.py locker.js locker-model.js locker.css experience.py experience.js functions/api/[[route]].js deploy/cloudflare/0001.sql CLOUDFLARE.md catalog.js beta.py beta.js social.png build.py RIOT_APPLICATION.md LAUNCH.md BETA_HOSTING.md refresh_cosmetics.py audit_release.mjs test_distribution.py test_beta.mjs package_review.py release/TEST_RESULTS.md release/audit-package.json release/audit-package-lock.json deploy/nginx.conf deploy/rangefolio.service deploy/release.sh .github/workflows/deploy.yml .github/workflows/refresh.yml studio.py server.py refresh_patches.py refresh_status.py verify.py test_service.py
     test_provider.mjs browser_tests.mjs app.js studio.js providers.js community.js sw.js style.css manifest.json
     icon192.png icon512.png _headers .env.example .gitignore LICENSE README.md PROJECT_PLAN.md CHANGELOG.md
     SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md integration.md DEPLOYMENT.md .github/workflows/verify.yml""".split()
