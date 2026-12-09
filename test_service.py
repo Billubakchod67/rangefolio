@@ -42,6 +42,15 @@ class Service(unittest.TestCase):
         self.assertEqual(self.call("remove",dict(data,key="incorrect"))[0],403)
         self.assertEqual(self.call("remove",data)[0],200)
         self.assertEqual(self.call(path)[0],404)
+    def test_concurrent_persistence_and_failure(self):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            statuses=list(pool.map(lambda _:self.call("reviews",{"topic":"Catalog","stars":3})[0],range(12)))
+        self.assertEqual(statuses,[201]*12)
+        server.initialize()
+        self.assertEqual(self.call("reviews")[1],{"ratings":[["Catalog",3,12]]})
+        server.DB=Path(self.temp.name)/"missing-directory"/"unavailable.sqlite"
+        self.assertEqual(self.call("reviews")[0],503)
     def test_feedback(self):
         self.assertEqual(self.call("reviews")[1],{"ratings":[]})
         self.assertEqual(self.call("reviews",{"topic":"Catalog","stars":0})[0],400)

@@ -17,6 +17,11 @@ async function collections() {
       const r = index.get(key);
       const li = node("li", describe(r) + (compare ? " · " + r.levels + " level(s), " + r.variants + " variant(s)" : ""));
       li.dataset.item = key;
+      if (compare && r.video) {
+        const video=document.createElement("video");
+        video.controls=true;video.preload="none";video.src=r.video;
+        video.setAttribute("aria-label",r.name+" preview");li.append(video);
+      }
       if (remove) {
         const button = node("button","Remove");
         button.setAttribute("aria-label","Remove " + r.name);
@@ -110,6 +115,7 @@ async function collections() {
       for (const row of el("inventory").children) {
         const label = node("label","Known VP price for "+index.get(row.dataset.item).name);
         const input = document.createElement("input");
+        if (index.get(row.dataset.item).price != null) input.value=index.get(row.dataset.item).price;
         input.type="number"; input.min="0"; input.max="1000000"; input.step="1";
         input.oninput=valueInventory; inputs.push(input); label.append(input); row.append(label);
       }

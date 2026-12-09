@@ -15,7 +15,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 PUBLIC = ROOT/"public"
-DB = ROOT/"private"/"community.sqlite"
+DB = Path(os.environ.get("RF_DB",ROOT/"private"/"community.sqlite"))
 ORIGIN = os.environ.get("SITE_ORIGIN","http://127.0.0.1:8766").rstrip("/")
 KNOWN = {s["id"] for s in json.loads((PUBLIC/"catalog.json").read_text(encoding="utf8"))}
 TAGS = ("Catalog","Tools","Accessibility","Account integration")
@@ -31,13 +31,14 @@ def database():
         db.close()
 
 def initialize():
-    DB.parent.mkdir(exist_ok=True)
+    DB.parent.mkdir(mode=0o700,parents=True,exist_ok=True)
     with database() as db:
         db.executescript("""CREATE TABLE IF NOT EXISTS profiles(id TEXT PRIMARY KEY, digest TEXT NOT NULL, items TEXT NOT NULL);
         CREATE TABLE IF NOT EXISTS reviews(topic TEXT, stars INTEGER, count INTEGER, PRIMARY KEY(topic,stars));
         CREATE TABLE IF NOT EXISTS quota(day INTEGER PRIMARY KEY, writes INTEGER);""")
 
 class Handler(SimpleHTTPRequestHandler):
+    timeout = 12
     def log_message(self,*args):
         pass
     def end_headers(self):
@@ -46,6 +47,7 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_header(name,value)
         if self.path.startswith("/api/"):
             self.send_header("Cache-Control","no-store")
+            self.send_header("X-Robots-Tag","noindex, nofollow")
         super().end_headers()
     def list_directory(self,path):
         self.send_error(404)
@@ -114,5 +116,6 @@ class Handler(SimpleHTTPRequestHandler):
             return self.reply(503,{"error":"Database unavailable"})
 
 if __name__=="__main__":
+    os.umask(0o077)
     initialize()
     ThreadingHTTPServer(("127.0.0.1",int(os.environ.get("PORT","8766"))),partial(Handler,directory=str(PUBLIC))).serve_forever()

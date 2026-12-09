@@ -22,3 +22,7 @@ The following supersedes the initial release notes above.
 - Pending: Riot response, approved entitlement adapter and integration tests, verified current pricing, automatic collection valuation, live deployment, public repository, moderation and externally validated production controls.
 
 Snapshot valuation now totals individually entered VP prices and shows how many items are priced. Verified the 875 VP single-item workflow in Chromium. Provider validation and two isolated HTTP integration scenarios passed, including denial of unexpected fields and cross-origin writes, deletion key enforcement, privacy after removal, real rating aggregation and the daily write cap. No test ratings were submitted to the running service.
+
+## Public beta release candidate · 9 December 2026
+Local implementation and review package prepared. Added global search, catalogue pagination and filters, side-by-side video, 41 documented skin prices, original pricing on two specific bundle IDs, personalized card export, recovery files, topical guides, a scheduled catalog refresh workflow and a reviewed-revision deployment script. See release/TEST_RESULTS.md for actual test coverage. No public beta or verified account connection is live.
+Outstanding external steps: owner approval before GitHub publication or external account creation; private reporting contact; persistent host, HTTPS origin, backup/restore and throttling verification; manual Riot submission and written entitlement decision; in-game crosshair acceptance and production performance monitoring.

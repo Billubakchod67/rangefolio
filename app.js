@@ -5,21 +5,6 @@ theme.onclick = () => {
   const light = document.documentElement.classList.toggle("light");
   try { localStorage.setItem("theme", light ? "light" : "dark"); } catch {}
 };
-if (byId("q")) {
-  const cards = Array.from(document.querySelectorAll("[data-tier]"));
-  function filter() {
-    let visible = 0;
-    for (const card of cards) {
-      card.hidden = !card.textContent.toLowerCase().includes(byId("q").value.trim().toLowerCase())
-        || Boolean(byId("weapon").value && card.dataset.weapon !== byId("weapon").value)
-        || Boolean(byId("tier").value && card.dataset.tier !== byId("tier").value);
-      if (!card.hidden) visible++;
-    }
-    byId("count").textContent = visible + " matching skins";
-  }
-  document.querySelector(".filters").oninput = filter;
-  filter();
-}
 if (byId("price")) {
   document.oninput = () => {
     const price = byId("price").valueAsNumber, qty = byId("qty").valueAsNumber;

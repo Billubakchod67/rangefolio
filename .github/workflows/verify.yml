@@ -14,3 +14,34 @@ jobs:
       - run: python verify.py
       - run: python test_service.py
       - run: node test_provider.mjs
+
+      - run: python test_distribution.py
+
+  browser:
+    runs-on: ubuntu-latest
+    env:
+      BROWSER_PATH: /usr/bin/google-chrome
+      PYTHON: python3
+      TEST_ORIGIN: http://127.0.0.1:8766
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          mkdir -p tools/audit-next
+          cp release/audit-package.json tools/audit-next/package.json
+          cp release/audit-package-lock.json tools/audit-next/package-lock.json
+          npm ci --prefix tools/audit-next --ignore-scripts
+          npm audit --prefix tools/audit-next --audit-level=high
+      - run: |
+          python build.py
+          python server.py &
+          service_pid=$!
+          trap 'kill "$service_pid"' EXIT
+          curl --fail --retry 5 --retry-connrefused http://127.0.0.1:8766/api/reviews
+          node browser_tests.mjs
+          node test_beta.mjs

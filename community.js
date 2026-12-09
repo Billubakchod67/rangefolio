@@ -44,9 +44,27 @@ if(find("publish")) {
         try {await api("remove",{id,key:localStorage.getItem(storageKey)});localStorage.removeItem(storageKey);management();output.textContent="Profile deleted.";}
         catch {output.textContent="Could not delete this profile.";}
       };
-      row.append(linkFor(id)," ",del);list.append(row);
+      const backup=document.createElement("button");
+      backup.textContent="Save private deletion file";
+      backup.onclick=()=>{
+        const a=document.createElement("a");
+        a.href=URL.createObjectURL(new Blob([JSON.stringify({id,key:localStorage.getItem(storageKey),origin:location.origin})],{type:"application/json"}));
+        a.download="rangefolio-private-"+id+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      };
+      row.append(linkFor(id)," ",del," ",backup);list.append(row);
     }
   }
+  find("restore").onchange=async()=>{
+    try {
+      const file=find("restore").files[0];if(!file||file.size>1024)throw Error();
+      const {id,key,origin}=JSON.parse(await file.text());
+      if(origin!==location.origin||typeof id!=="string"||typeof key!=="string"||!/^[a-zA-Z0-9_-]{22}$/.test(id)||!/^[a-zA-Z0-9_-]{43}$/.test(key))throw Error();
+      const old=localStorage.getItem("rf-profile-"+id);
+      if(old && old!==key)throw Error();
+      localStorage.setItem("rf-profile-"+id,key);management();output.textContent="File restored. Choose Delete public profile to remove it.";
+    } catch {output.textContent="Invalid management file or conflicting key.";}
+    find("restore").value="";
+  };
   management();
   find("publish").onclick=async()=>{
     const ids=Array.from(find("inventory").children,row=>row.dataset.item);

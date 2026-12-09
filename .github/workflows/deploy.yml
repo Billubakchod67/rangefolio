@@ -1,0 +1,25 @@
+name: Deploy approved beta release
+on: workflow_dispatch
+permissions:
+  contents: read
+concurrency: beta-deployment
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment: public-beta
+    runs-on: ubuntu-latest
+    env:
+      DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+      KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      PRIVATE_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+    steps:
+      - name: Release reviewed revision
+        shell: bash
+        run: |
+          set -eu
+          [[ "$DEPLOY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]+$ ]]
+          [[ "$GITHUB_SHA" =~ ^[a-f0-9]{40}$ ]]
+          umask 077
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
+          printf '%s\n' "$PRIVATE_KEY" > "$RUNNER_TEMP/deploy-key"
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$RUNNER_TEMP/known_hosts" -i "$RUNNER_TEMP/deploy-key" "rfdeploy@$DEPLOY_HOST" "/usr/local/bin/rangefolio-release $GITHUB_SHA"

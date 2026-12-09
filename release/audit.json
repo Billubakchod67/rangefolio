@@ -1,0 +1,583 @@
+{
+  "layout": [
+    {
+      "path": "",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "404/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "alternative/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "battle-pass-calculator/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "calculator/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "connect/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "crosshair-generator/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "dashboard/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "feedback/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "inventory-calculator/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "inventory-checker/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "patches/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "profile/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "security/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "sensitivity-converter/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "showcase/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "skins/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "source/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "start/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "status/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "tools/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "vp-calculator/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "skins/000ad7b1-44b0-9345-ea47-9cbd7dcdbb38/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "404/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "alternative/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "battle-pass-calculator/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "calculator/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "connect/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "crosshair-generator/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "dashboard/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "feedback/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "inventory-calculator/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "inventory-checker/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "patches/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "profile/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "security/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "sensitivity-converter/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "showcase/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "skins/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "source/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "start/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "status/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "tools/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "vp-calculator/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "skins/000ad7b1-44b0-9345-ea47-9cbd7dcdbb38/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "404/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "alternative/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "battle-pass-calculator/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "calculator/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "connect/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "crosshair-generator/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "dashboard/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "feedback/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "inventory-calculator/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "inventory-checker/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "patches/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "profile/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "security/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "sensitivity-converter/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "showcase/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "skins/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "source/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "start/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "status/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "tools/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "vp-calculator/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "skins/000ad7b1-44b0-9345-ea47-9cbd7dcdbb38/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "agents/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "bundles/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "maps/",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "path": "agents/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "bundles/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "maps/",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "path": "agents/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "bundles/",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "path": "maps/",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "lighthouse": {
+    "/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "agents/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "alternative/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "battle-pass-calculator/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "bundles/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "calculator/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "connect/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "crosshair-generator/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "dashboard/": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.63
+    },
+    "feedback/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "inventory-calculator/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "inventory-checker/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "maps/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "patches/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "security/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "sensitivity-converter/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "skins/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "source/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "start/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "status/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "tools/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "vp-calculator/": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "skins/000ad7b1-44b0-9345-ea47-9cbd7dcdbb38/": {
+      "performance": 0.99,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/": {
+      "performance": 0.99,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    }
+  },
+  "findings": {
+    "/": [],
+    "agents/": [],
+    "alternative/": [],
+    "battle-pass-calculator/": [],
+    "bundles/": [],
+    "calculator/": [],
+    "connect/": [],
+    "crosshair-generator/": [],
+    "dashboard/": [
+      "is-crawlable"
+    ],
+    "feedback/": [],
+    "inventory-calculator/": [],
+    "inventory-checker/": [],
+    "maps/": [],
+    "patches/": [],
+    "security/": [],
+    "sensitivity-converter/": [],
+    "skins/": [],
+    "source/": [],
+    "start/": [],
+    "status/": [],
+    "tools/": [],
+    "vp-calculator/": [],
+    "skins/000ad7b1-44b0-9345-ea47-9cbd7dcdbb38/": [],
+    "weapons/1baa85b4-4c70-1284-64bb-6481dfc3bb4e/": []
+  }
+}

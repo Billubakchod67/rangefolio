@@ -1,1 +1,3 @@
-Build with Python, run verify.py after build.py and describe the source for every new data field. Keep account integrations disabled until authorized and tested.
+# Contributing
+Use Python 3.13 and build from a fresh checkout. Reproduce the behavior through the dashboard or public catalog first. Keep changes small and add regression tests for changed behavior. Run the checks in README.md and review the generated page on narrow and wide screens before opening a pull request.
+Include a source, retrieval date and unit for each new pricing field. A missing price stays unknown. Document any new external data recipient in SECURITY.md. Include only synthetic catalog-ID examples in issues. Use the private reporting process for security concerns. Contributions to the original software are under AGPL-3.0-only.

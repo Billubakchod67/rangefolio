@@ -1,0 +1,20 @@
+[Unit]
+Description=Rangefolio community beta
+After=network.target
+[Service]
+User=rangefolio
+Group=rangefolio
+WorkingDirectory=/srv/rangefolio/current
+EnvironmentFile=/etc/rangefolio.env
+Environment=RF_DB=/var/lib/rangefolio/community.sqlite
+ExecStart=/usr/bin/python3 /srv/rangefolio/current/server.py
+Restart=on-failure
+UMask=0077
+StateDirectory=rangefolio
+StateDirectoryMode=0700
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+[Install]
+WantedBy=multi-user.target

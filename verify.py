@@ -9,18 +9,24 @@ class Audit(HTMLParser):
         if tag == "h1":
             self.headings += 1
         if tag == "img":
-            assert attrs.get("alt") and urlsplit(attrs["src"]).hostname == "media.valorant-api.com"
+            assert attrs.get("alt") and (urlsplit(attrs["src"]).hostname == "media.valorant-api.com" or attrs["src"].startswith("/thumbs/"))
         for key in ("src", "href"):
             url = attrs.get(key, "")
             if url.startswith("/"):
-                assert (site / url.lstrip("/")).exists(), url
+                assert (site / urlsplit(url).path.lstrip("/")).exists(), url
 for file in site.rglob("*.html"):
     parser = Audit()
     parser.headings = 0
     parser.feed(file.read_text(encoding="utf8"))
     assert parser.headings == 1, file
-assert "<input" not in (site/"connect/index.html").read_text(encoding="utf8")
+assert 'type="password"' not in (site/"connect/index.html").read_text(encoding="utf8")
 with zipfile.ZipFile(site/"source.zip") as archive:
     assert {"LICENSE","build.py","data/weapons.json"} <= set(archive.namelist())
+    for entry in archive.namelist():
+        parts=Path(entry).parts
+        assert not any(part in ("private","tools","node_modules",".git","__pycache__") for part in parts)
+        assert not entry.endswith((".sqlite",".db",".pem",".exe",".env")) and not entry.startswith("/")
+        data=archive.read(entry)
+        assert not any(mark in data for mark in (b"-----BEGIN "+b"PRIVATE KEY-----",b"-----BEGIN "+b"RSA PRIVATE KEY-----"))
     assert archive.testzip() is None
 print("Passed static page, link, image, account form and source archive checks.")

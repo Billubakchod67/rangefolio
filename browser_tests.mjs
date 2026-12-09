@@ -1,7 +1,7 @@
-import puppeteer from "./tools/audits/node_modules/puppeteer-core/lib/esm/puppeteer/puppeteer-core.js";
+import puppeteer from "./tools/audit-next/node_modules/puppeteer-core/lib/puppeteer/puppeteer-core.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import lighthouse from "./tools/audits/node_modules/lighthouse/core/index.js";
+import lighthouse from "./tools/audit-next/node_modules/lighthouse/core/index.js";
 const origin=process.env.TEST_ORIGIN || "http://127.0.0.1:8765";
 const browser=await puppeteer.launch({executablePath:process.env.BROWSER_PATH || "C:/Program Files/BraveSoftware/Brave-Browser/Application/brave.exe",headless:true,userDataDir:process.cwd()+"/tools/browser-tests",args:["--disable-extensions","--no-first-run"]});
 const page=await browser.newPage();
@@ -13,7 +13,7 @@ try {
   for(const path of ["/tools/","/dashboard/","/","/skins/","/agents/","/maps/"]) {
     await go(path);
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+" overflows mobile viewport");
-    await page.evaluate(fs.readFileSync("tools/audits/node_modules/axe-core/axe.min.js","utf8"));
+    await page.evaluate(fs.readFileSync("tools/audit-next/node_modules/axe-core/axe.min.js","utf8"));
     const violations=await page.evaluate(async()=> (await axe.run(document,{runOnly:["wcag2a","wcag2aa","wcag21aa"]})).violations.map(v=>v.id));
     assert.deepEqual(violations,[],path); console.log(path,"axe",JSON.stringify(violations));
   }
