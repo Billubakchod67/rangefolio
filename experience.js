@@ -62,7 +62,7 @@ document.addEventListener("click",async e=>{
  if(action==="preview"){
   try{
    const row=(await getCatalog()).find(row=>row.id===id);if(!row)throw Error();
-   find("preview-title").textContent=row.name;find("preview-link").href="/skins/"+id+"/";
+   find("preview-title").textContent=row.name;find("preview-link").href="/skins/"+id+"/";find("preview-locker").href="/locker/?skin="+id;
    find("preview-media").replaceChildren(makeMedia(row,true));
    if(!dialog.open)dialog.showModal();
   }catch{announce("Preview unavailable.");}
@@ -106,4 +106,22 @@ if(query){
  };
  query.value=new URLSearchParams(location.search).get("q")||"";
  query.addEventListener("input",filter);if(query.value)filter();
+}
+
+const viewed=location.pathname.match(/^\/skins\/([a-f0-9-]{36})\/$/);
+if(viewed){
+ const ids=loadList("recent").filter(id=>id!==viewed[1]).slice(0,7);
+ try{localStorage.setItem("rf-recent",JSON.stringify({version:1,items:[viewed[1],...ids]}));}catch{}
+}
+if(find("recent-skins")&&loadList("recent").length){
+ getCatalog().then(rows=>{
+  const known=new Map(rows.map(r=>[r.id,r]));
+  for(const id of loadList("recent").slice(0,5)){
+   const row=known.get(id);if(!row)continue;
+   const li=element("li"),link=element("a");link.href="/skins/"+id+"/";
+   const img=element("img");img.alt="";img.src=row.art;img.loading="lazy";
+   link.append(img,row.name);li.append(link);find("recent-skins").append(li);
+  }
+  find("recent-section").hidden=!find("recent-skins").children.length;
+ }).catch(()=>{});
 }

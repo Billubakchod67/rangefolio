@@ -1,5 +1,5 @@
-const cacheName = "rangefolio-tools-v3";
-const shell = ["/tools/", "/beta.js","/app.js","/studio.js","/providers.js","/style.css","/experience.js","/design/icons.svg","/design/mark.svg","/design/space-grotesk.woff2"];
+const cacheName = "rangefolio-tools-v4";
+const shell = ["/tools/", "/beta.js","/app.js","/studio.js","/providers.js","/style.css","/atmosphere.css","/atmosphere.js","/locker.css","/experience.js","/design/icons.svg","/design/mark.svg","/design/space-grotesk.woff2"];
 self.addEventListener("install", event => event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(shell))));
 self.addEventListener("activate", event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith("rangefolio-tools-") && k!==cacheName).map(k=>caches.delete(k))))));
 self.addEventListener("fetch",event=>{

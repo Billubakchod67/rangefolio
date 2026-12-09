@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 
 ROOT=Path(__file__).resolve().parent
-ENDPOINTS={"weapons":"weapons","agents":"agents?isPlayableCharacter=true","maps":"maps","bundles":"bundles","contenttiers":"contenttiers","competitivetiers":"competitivetiers"}
+ENDPOINTS={"buddies":"buddies","weapons":"weapons","agents":"agents?isPlayableCharacter=true","maps":"maps","bundles":"bundles","contenttiers":"contenttiers","competitivetiers":"competitivetiers"}
 def get(name):
     raw=subprocess.check_output(["curl","--retry","2","--max-time","45","-fsSL","https://valorant-api.com/v1/"+name])
     result=json.loads(raw)

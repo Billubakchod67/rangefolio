@@ -1,0 +1,35 @@
+html{--sky-a:#ff4655;--sky-b:#8b5cf6;--sky-c:#2047b8;--atmosphere-strength:.72}
+html[data-atmosphere=nebula],html[data-atmosphere-preference=nebula]{--sky-a:#7c36d3;--sky-b:#523ded;--sky-c:#0073c8}
+html[data-atmosphere=forge],html[data-atmosphere=oni]{--sky-a:#cf334e;--sky-b:#e6ab43;--sky-c:#0e6c60}
+html[data-atmosphere=gold],html[data-atmosphere-preference=gold],html[data-atmosphere=prime]{--sky-a:#c78631;--sky-b:#e8bc60;--sky-c:#6c42c3}
+html[data-atmosphere=arctic],html[data-atmosphere-preference=arctic],html[data-atmosphere=kuronami]{--sky-a:#3076d5;--sky-b:#2ebad7;--sky-c:#5432be}
+html[data-atmosphere=crimson],html[data-atmosphere-preference=crimson],html[data-atmosphere=elderflame]{--sky-a:#e83853;--sky-b:#b65b2c;--sky-c:#632274}
+html[data-atmosphere=cyber],html[data-atmosphere-preference=cyber],html[data-atmosphere=glitchpop]{--sky-a:#e14f9c;--sky-b:#6751f0;--sky-c:#16aece}
+html[data-atmosphere=emerald],html[data-atmosphere-preference=emerald],html[data-atmosphere=rgx],html[data-atmosphere=maps]{--sky-a:#1d9983;--sky-b:#29a96a;--sky-c:#168bb5}
+html[data-atmosphere=magenta],html[data-atmosphere=reaver],html[data-atmosphere=agent]{--sky-a:#a045d9;--sky-b:#ba3971;--sky-c:#263dae}
+html[data-atmosphere-preference=crimson]{--sky-a:#ec3456;--sky-b:#ac305b;--sky-c:#722357}
+html[data-atmosphere-preference=cyber]{--sky-a:#e14f9c;--sky-b:#664cef;--sky-c:#16aece}
+html[data-atmosphere-preference=nebula]{--sky-a:#aa4fe9;--sky-b:#594ee2;--sky-c:#2465b0}
+html[data-atmosphere-preference=arctic]{--sky-a:#3076d5;--sky-b:#2ebad7;--sky-c:#264bba}
+html[data-atmosphere-preference=gold]{--sky-a:#ca8b2d;--sky-b:#efbc61;--sky-c:#97644a}
+html[data-atmosphere-preference=emerald]{--sky-a:#209578;--sky-b:#2aba74;--sky-c:#168ca6}
+body{isolation:isolate}
+.atmosphere{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;opacity:var(--atmosphere-strength);contain:strict;background:radial-gradient(ellipse at 48% 20%,color-mix(in srgb,var(--sky-c) 11%,transparent),transparent 75%);transition:opacity .3s}
+.aura,.aura::after,.starlight,.atmosphere-grid,.light-streak{position:absolute;inset:-18%;pointer-events:none}
+.aura{translate:var(--parallax-x,0) var(--parallax-y,0);transition:translate .55s ease-out;background:radial-gradient(ellipse at 16% 30%,color-mix(in srgb,var(--sky-a) 39%,transparent) 0,transparent 49%),radial-gradient(ellipse at 79% 20%,color-mix(in srgb,var(--sky-b) 52%,transparent) 0,transparent 47%),radial-gradient(ellipse at 71% 91%,color-mix(in srgb,var(--sky-c) 49%,transparent) 0,transparent 51%);animation:aurora-drift 27s ease-in-out infinite alternate}
+.aura::after{content:"";opacity:.55;background:radial-gradient(ellipse at 49% 55%,color-mix(in srgb,var(--sky-b) 30%,transparent),transparent 55%);animation:aurora-breathe 17s ease-in-out infinite alternate}
+.atmosphere-grid{inset:0;opacity:.21;background:linear-gradient(#a1acfe2c 1px,transparent 1px) 0 0 / 84px 84px,linear-gradient(90deg,#a1acfe2c 1px,transparent 1px) 0 0 / 84px 84px;mask-image:linear-gradient(#000 0%,transparent 90%)}
+.starlight{background:radial-gradient(circle at 12% 28%,#d9e4ff99 0 1px,transparent 2px),radial-gradient(circle at 41% 66%,#e5ccfe99 0 1px,transparent 2px),radial-gradient(circle at 77% 32%,#c1c8ff99 0 1px,transparent 2px);background-size:450px 320px,520px 390px,590px 450px;opacity:.38;animation:aurora-drift 33s ease-in-out infinite alternate-reverse}
+.starlight::after,.starlight::before{position:absolute;content:"";display:block;width:74px;height:74px;left:17%;top:30%;border:1px solid #d6b9ff29;transform:rotate(33deg)}.starlight::after{left:77%;top:62%;width:104px;height:104px;transform:rotate(-33deg)}
+.light-streak{inset:0;background:linear-gradient(110deg,transparent 43%,#e7d7ff11 51%,transparent 60%);animation:streak 24s ease-in-out infinite}
+html.light .atmosphere{opacity:calc(var(--atmosphere-strength) * .31)}html[data-atmosphere-preference=minimal] .atmosphere{display:none}
+html[data-atmosphere-paused=true] .atmosphere *,html[data-atmosphere-paused=true] .atmosphere *::after{animation-play-state:paused}
+html[data-adaptive=low] .light-streak,html[data-adaptive=low] .starlight{display:none}html[data-adaptive=low] .aura::after{animation:none}
+@keyframes aurora-drift{from{transform:translate3d(-4%,0,0) scale(1)}to{transform:translate3d(6%,4%,0) scale(1.11)}}@keyframes aurora-breathe{from{transform:translate3d(-8%,0,0);opacity:.28}to{transform:translate3d(5%,3%,0);opacity:.63}}@keyframes streak{0%,60%,100%{opacity:0;transform:translateX(-15%)}76%{opacity:.55;transform:translateX(20%)}}
+.landing-hero{background:radial-gradient(ellipse at 79% 51%,color-mix(in srgb,var(--sky-b) 48%,#14142a),#1c2041 48%,#111321 80%)}.hero-orbit{border-color:color-mix(in srgb,var(--sky-b) 50%,#b79cff55)}.skin-art::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(112deg,transparent 17%,#e4d8ff1a 49%,transparent 78%);transform:translateX(-38%);transition:transform .42s,opacity .35s;pointer-events:none}.skin-art{position:relative}.skin-card:hover .skin-art::after{opacity:1;transform:translateX(34%)}
+.atmosphere-controls{position:relative}.atmosphere-controls summary{cursor:pointer;list-style:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--edge);border-radius:9px;background:var(--panel);color:var(--muted)}.atmosphere-controls summary::-webkit-details-marker{display:none}.atmosphere-panel{color:var(--fg);position:absolute;z-index:10;right:0;top:45px;width:min(255px,80vw);padding:14px;background:var(--panel);border:1px solid var(--edge);border-radius:12px;box-shadow:0 12px 40px #0006}.atmosphere-panel strong{font-family:Space,system-ui}
+@media(max-width:700px){.light-streak,.starlight::after{display:none}.starlight{opacity:.23}.atmosphere-grid{opacity:.14}.favorite-shortcut{display:none}}
+@media(prefers-reduced-motion:reduce){.atmosphere *,.atmosphere *::after{animation:none!important;transition:none!important}}
+@media(prefers-color-scheme:dark){@view-transition{navigation:auto}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+@media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}

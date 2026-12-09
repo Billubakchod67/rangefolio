@@ -8,3 +8,6 @@ Added global search, price and animation filters, collection previews and recove
 
 ## Rangefolio visual redesign
 Rebuilt the navigation, homepage, catalog cards, skin detail, locker and player tools. Added visual manual building, previews, comparison shortcuts, progress and rank art. Existing Riot ownership verification and production storage are preserved.
+
+## Animated atmosphere and locker simulator
+Added local atmosphere profiles, a visual multi-loadout locker, slot previews and buddies, filtered smart builds, documented prices, regional pack estimates, comparison, share links and PNG cards. Added recent skins, persistent calculator inputs, reset and copy actions.

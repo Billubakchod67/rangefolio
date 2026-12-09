@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:8766",
+  "motion": {
+    "frames": 877,
+    "medianFrameMs": 4.9,
+    "p95FrameMs": 6,
+    "over25ms": 3,
+    "longTasks": 0
+  },
+  "minimal": {
+    "frames": 867,
+    "medianFrameMs": 4.9,
+    "p95FrameMs": 6.5,
+    "over25ms": 3,
+    "longTasks": 0
+  },
+  "durationMs": 4000,
+  "viewport": [
+    1440,
+    1024
+  ],
+  "test": "Headless Chromium requestAnimationFrame and long-task observation, idle landing page."
+}

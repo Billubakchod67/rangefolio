@@ -14,6 +14,7 @@ jobs:
       - run: python verify.py
       - run: python test_service.py
       - run: node test_provider.mjs
+      - run: node test_locker.mjs
 
       - run: python test_distribution.py
 

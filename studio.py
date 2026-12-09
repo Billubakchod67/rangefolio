@@ -2,6 +2,7 @@
 from html import escape
 import json
 from beta import metadata
+from locker import matching_themes
 from experience import icon
 
 def generate(page, read, out, picture, tiers):
@@ -10,12 +11,12 @@ def generate(page, read, out, picture, tiers):
         for skin in weapon["skins"]:
             art = skin["displayIcon"] or next((v["displayIcon"] for v in skin["levels"] if v["displayIcon"]), None)
             if art and not skin["displayName"].startswith("Random Favorite"):
-                catalog.append(dict(art=art if art.startswith("https://media.valorant-api.com/") else "", **metadata(skin,weapon["displayName"]), id=skin["uuid"], name=skin["displayName"], weapon=weapon["displayName"], tier=tiers.get(skin["contentTierUuid"], "Unclassified"), levels=len(skin["levels"]), variants=len(skin["chromas"])))
+                catalog.append(dict(art=art if art.startswith("https://media.valorant-api.com/") else "", **metadata(skin,weapon["displayName"]), themes=matching_themes(skin["displayName"]), id=skin["uuid"], name=skin["displayName"], weapon=weapon["displayName"], tier=tiers.get(skin["contentTierUuid"], "Unclassified"), levels=len(skin["levels"]), variants=len(skin["chromas"])))
     (out/"catalog.json").write_text(json.dumps(catalog,ensure_ascii=False,separators=(",",":")),encoding="utf8")
     def module(body):
         return body+'<script type="module" src="/studio.js"></script>'
     page("dashboard","My locker","Plan collections, compare finishes and share your picks.",module("""
-<div class="dashboard-layout">
+<p><a class="cta" href="/locker/">Open visual locker simulator</a></p><div class="dashboard-layout">
 <section class="feature-panel wide"><div class="section-head"><div><p class="kicker">COLLECTION WORKSPACE</p><h2>Your collection at a glance</h2></div><a class="secondary" href="/skins/">Browse skins</a></div>
 <div class="metric-grid"><div class="metric"><strong id="metric-wishes">0</strong><small>Favorites</small></div><div class="metric"><strong id="metric-dreams">0</strong><small>Dream skins</small></div><div class="metric"><strong id="metric-vp">0 VP</strong><small>Known base value</small></div></div>
 <p id="progress-copy" class="intro" role="status"></p><progress id="collection-progress" value="0" max="1" aria-label="Weapons represented in dream collection"></progress>
@@ -39,7 +40,7 @@ def generate(page, read, out, picture, tiers):
 <section class="tool-panel accent-violet"><h2>"""+icon("mouse")+""" Mouse sensitivity</h2><label>Current DPI<input id="dpi" type="number" value="800"></label><label>VALORANT sensitivity<input id="sens" type="number" step="any" value="0.4"></label><label>New DPI<input id="newdpi" type="number" value="1600"></label><output id="mouse"></output></section>
 <section class="tool-panel accent-green"><h2>"""+icon("activity")+""" Battle pass pace</h2><label>Remaining XP to your target<input id="xp" type="number"></label><label>Days remaining<input id="days" type="number"></label><output id="pace"></output></section>
 <section class="tool-panel accent-red"><h2>"""+icon("calculator")+""" Regional VP purchase</h2><p>Use the price and VP shown for one pack in your region.</p><label>VP needed after current balance<input id="needed" type="number"></label><label>VP per pack, including bonus<input id="pack" type="number"></label><label>Local price per pack<input id="cost" type="number" step="0.01"></label><label>Currency code<select id="currency"><option>PKR</option><option>USD</option><option>EUR</option><option>GBP</option><option>INR</option><option>AUD</option><option>BRL</option><option>JPY</option></select></label><output id="purchase"></output></section>
-<section class="tool-panel accent-cyan"><h2>"""+icon("crosshair")+""" Crosshair studio</h2><canvas id="reticle" width="320" height="180" aria-label="Crosshair preview"></canvas><label>Preview background<select id="reticle-bg"><option value="range">Practice range</option><option value="shadow">Dark corner</option><option value="stone">Bright wall</option></select></label><label>Preset<select id="preset"><option>Compact cyan</option><option>Open green</option><option>White cross</option></select></label><label>Inner line length<input id="length" type="range" min="1" max="10" value="3"></label><label>Gap<input id="gap" type="range" min="0" max="10" value="2"></label><label>Game import code<input id="code" readonly></label></section>
+<section class="tool-panel accent-cyan"><h2>"""+icon("crosshair")+""" Crosshair studio</h2><canvas id="reticle" width="320" height="180" aria-label="Crosshair preview"></canvas><label>Preview background<select id="reticle-bg"><option value="range">Practice range</option><option value="shadow">Dark corner</option><option value="stone">Bright wall</option></select></label><label>Preset<select id="preset"><option>Compact cyan</option><option>Open green</option><option>White cross</option></select></label><label>Inner line length<input id="length" type="range" min="1" max="10" value="3"></label><label>Gap<input id="gap" type="range" min="0" max="10" value="2"></label><label>Game import code<input id="code" readonly></label><p><small>Import code format checked. Game client validation pending.</small></p></section>
 <section class="tool-panel accent-gold wide"><h2>"""+icon("layers")+""" Inventory value</h2><p>Build a visual collection and total its documented historical VP prices.</p><a class="secondary" href="/dashboard/#valuation">Estimate your collection</a></section><section class="tool-panel wide"><h2>Competitive ranks</h2><ul class="ranks">"""+rank_cards+"""</ul></section></div>
 <h2>Game reference</h2><div class="links"><a href="/agents/">Agents</a><a href="/maps/">Maps</a><a href="/patches/">Patch notes</a><a href="/status/">Regional service status</a></div>"""))
     for key, art in [("agents","displayIcon"),("maps","splash")]:

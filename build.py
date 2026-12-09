@@ -39,7 +39,7 @@ if repo_url and not re.fullmatch(r"https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_
 github = f'<a href="{escape(repo_url)}">GitHub</a>' if repo_url else ""
 urls = []
 search_index=[]
-def page(path, title, desc, body):
+def page(path, title, desc, body, collection=None):
     folder = out / path
     folder.mkdir(parents=True, exist_ok=True)
     urls.append("/" + (path + "/" if path else ""))
@@ -51,14 +51,21 @@ def page(path, title, desc, body):
     verification="".join(f'<meta name="{tag}" content="{escape(os.environ[var])}">' for var,tag in [("GOOGLE_SITE_VERIFICATION","google-site-verification"),("BING_SITE_VERIFICATION","msvalidate.01")] if not path and os.environ.get(var))
     heading = f'<h1>{escape(title)}</h1><p class="intro">{escape(desc)}</p>' if path else ""
     main_class = "home-main" if not path else "page-main"
-    (folder / "index.html").write_text(f"""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Rangefolio</title><meta name="description" content="{escape(desc)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{escape(origin)}/social.png">{canonical}{structured}{verification}<link rel="icon" href="/design/mark.svg"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css"><script defer src="/beta.js"></script><script defer src="/app.js"></script><script type="module" src="/experience.js"></script><body><a class="skip" href="#main">Skip to content</a>{masthead(path,github)}<main id="main" class="{main_class}">{heading}{body}</main>{footer(github)}<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><button type="button" class="preview-close" aria-label="Close preview">{glyph('x')}</button><h2 id="preview-title">Skin preview</h2><div id="preview-media"></div><a id="preview-link">Skin details</a></dialog><div id="notice" role="status"></div></body></html>""", encoding="utf8")
+    (folder / "index.html").write_text(f"""<!doctype html><html lang="en" data-atmosphere="{palette(path,collection or title)}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | Rangefolio</title><meta name="description" content="{escape(desc)}"><meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(desc)}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{escape(origin)}/social.png">{canonical}{structured}{verification}<link rel="icon" href="/design/mark.svg"><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atmosphere.css"><link rel="stylesheet" href="/locker.css"><script defer src="/atmosphere.js"></script><script defer src="/beta.js"></script><script defer src="/app.js"></script><script type="module" src="/experience.js"></script><body>{scene()}<a class="skip" href="#main">Skip to content</a>{masthead(path,github)}<main id="main" class="{main_class}">{heading}{body}</main>{footer(github)}<dialog class="preview-dialog" id="preview-dialog" aria-labelledby="preview-title"><button type="button" class="preview-close" aria-label="Close preview">{glyph('x')}</button><h2 id="preview-title">Skin preview</h2><div id="preview-media"></div><a id="preview-link">Skin details</a> · <a id="preview-locker" class="secondary">Try in locker</a></dialog><div id="notice" role="status"></div></body></html>""", encoding="utf8")
 import sys
 sys.path.insert(0, str(root))
 from experience import home, masthead, footer, icon as glyph, skin_card
 from beta import metadata, release_pages, SOURCE
 from studio import generate
+from atmosphere import palette, scene
+from locker import generate_locker
 weapons = read("weapons")
 tiers = {x["uuid"]: x["displayName"] for x in read("contenttiers")}
+family_members = {}
+for weapon in weapons:
+    for skin in weapon["skins"]:
+        family = metadata(skin,weapon["displayName"])["collection"]
+        if family: family_members.setdefault(family,[]).append(skin)
 cards = []
 featured = []
 for weapon in weapons:
@@ -89,7 +96,12 @@ for weapon in weapons:
         if meta["collection"]:
             collection_link = f'<a href="/bundles/?q={quote(meta["collection"])}#bundle-search">Find {escape(meta["collection"])} bundles</a>'
         markup = f'<a class="back-link" href="/skins/">← Skin database</a><div class="detail-layout"><section class="hero" id="detail-media">{hero_art}</section><section class="panel"><h2>Skin details</h2><p>{price_note} · {collection_link}</p><h3>Variants</h3><ul>{variants}</ul><h3>Upgrade timeline</h3><ol class="timeline">{up}</ol><a href="/weapons/{weapon["uuid"]}/">More {w} skins</a></section></div>'
-        page(path, skin["displayName"], f'{weapon["displayName"]} cosmetic · {tier}', markup)
+        quick = f'<div class="detail-actions" data-skin="{skin["uuid"]}"><span class="skin-name" hidden>{name}</span><a class="cta" href="/locker/?skin={skin["uuid"]}">Try in locker</a><div class="skin-actions"><button data-action="favorite" aria-label="Favorite {name}" aria-pressed="false">{glyph("heart")}</button><button data-action="compare" aria-label="Compare {name}">{glyph("columns-2")}</button></div></div>'
+        family = meta["collection"]
+        relatives = [candidate for candidate in family_members.get(family,[]) if candidate["uuid"]!=skin["uuid"] and candidate["displayIcon"]][:3]
+        related = "".join(f'<a class="card" href="/skins/{x["uuid"]}/">{picture(x["displayIcon"],x["displayName"])}<strong>{escape(x["displayName"])}</strong></a>' for x in relatives)
+        if related: markup += '<h2 class="related-title">Related cosmetics</h2><div class="grid">'+related+"</div>"
+        page(path, skin["displayName"], f'{weapon["displayName"]} cosmetic · {tier}', quick+markup, family)
         card = skin_card(skin["uuid"],name,w,tiers.get(skin["contentTierUuid"],"Unclassified"),art,meta["price"],meta["video"])
         group.append(card)
         if name in ("Oni Phantom","Prime Vandal","Reaver Operator"):
@@ -131,6 +143,7 @@ page("alternative","Free Explorant alternative in development","Compare free col
 page("security","Security and Transparency","Browsing the archive requires no login.",f'<div class="trust-strip security-summary"><a href="/source/">{glyph("code-xml")}<span><strong>Open-source software</strong><small>Inspect the code yourself</small></span></a><a href="/connect/">{glyph("shield-check")}<span><strong>No Riot sign-in</strong><small>We do not ask for Riot credentials</small></span></a><a href="/privacy/">{glyph("lock-keyhole")}<span><strong>Sharing is optional</strong><small>Manage what you publish</small></span></a></div><section class="panel"><h2>On your device</h2><p>The site has no account database, analytics, advertising, password fields or free-text submissions. Theme, wishlist and dream selections stay in your browser. The dashboard can delete collections. Inventory snapshot files are processed in memory. Shared dream links include the selected cosmetic IDs in the URL fragment. Clearing site data removes local preferences. Media requests disclose your IP address to the media host. Your hosting provider can also record access logs.</p></section><section class="panel"><h2>When you publish</h2><p>Catalog metadata comes from Valorant-API. Preview videos open on its media host. The optional community server stores explicitly published cosmetic IDs, a hash of each deletion key and aggregate ratings. It suppresses application request logs. Save the private deletion file to manage a published profile after changing browsers. Anyone who has this file can delete that profile. Clearing browser storage alone leaves published profiles online. No Riot tokens are requested.</p></section>')
 page("source","Source code","Rangefolio’s application source is available under the GNU AGPL version 3.",'<a class="cta" href="/source.zip">Download application source</a><p>Game metadata and artwork are separate from the application license.</p>')
 generate(page,read,out,picture,tiers)
+generate_locker(page,read,out,picture)
 release_pages(page,urls,out)
 for kind in ("agents","maps"):
     search_index.extend([[item["displayName"]+" · "+kind, "/"+kind+"/#entry-"+item["uuid"]] for item in read(kind)])
@@ -153,10 +166,10 @@ else:
     (out/"riot.txt").unlink(missing_ok=True)
 (out/"_routes.json").write_text('{"version":1,"include":["/api/*"],"exclude":[]}',encoding="utf8")
 shutil.copytree(root/"design",out/"design",dirs_exist_ok=True)
-for asset in ("experience.js","catalog.js","beta.js","social.png","app.js","studio.js","providers.js","community.js","sw.js","style.css","_headers","manifest.json","icon192.png","icon512.png"):
+for asset in ("atmosphere.css","atmosphere.js","locker.css","locker.js","locker-model.js","experience.js","catalog.js","beta.js","social.png","app.js","studio.js","providers.js","community.js","sw.js","style.css","_headers","manifest.json","icon192.png","icon512.png"):
     shutil.copyfile(root/asset,out/asset)
 with zipfile.ZipFile(out/"source.zip","w",zipfile.ZIP_DEFLATED) as archive:
-    sources = """experience.py experience.js functions/api/[[route]].js deploy/cloudflare/0001.sql CLOUDFLARE.md catalog.js beta.py beta.js social.png build.py RIOT_APPLICATION.md LAUNCH.md BETA_HOSTING.md refresh_cosmetics.py audit_release.mjs test_distribution.py test_beta.mjs package_review.py release/TEST_RESULTS.md release/audit-package.json release/audit-package-lock.json deploy/nginx.conf deploy/rangefolio.service deploy/release.sh .github/workflows/deploy.yml .github/workflows/refresh.yml studio.py server.py refresh_patches.py refresh_status.py verify.py test_service.py
+    sources = """test_locker.mjs atmosphere.py atmosphere.css atmosphere.js locker.py locker.js locker-model.js locker.css experience.py experience.js functions/api/[[route]].js deploy/cloudflare/0001.sql CLOUDFLARE.md catalog.js beta.py beta.js social.png build.py RIOT_APPLICATION.md LAUNCH.md BETA_HOSTING.md refresh_cosmetics.py audit_release.mjs test_distribution.py test_beta.mjs package_review.py release/TEST_RESULTS.md release/audit-package.json release/audit-package-lock.json deploy/nginx.conf deploy/rangefolio.service deploy/release.sh .github/workflows/deploy.yml .github/workflows/refresh.yml studio.py server.py refresh_patches.py refresh_status.py verify.py test_service.py
     test_provider.mjs browser_tests.mjs app.js studio.js providers.js community.js sw.js style.css manifest.json
     icon192.png icon512.png _headers .env.example .gitignore LICENSE README.md PROJECT_PLAN.md CHANGELOG.md
     SECURITY.md CONTRIBUTING.md CODE_OF_CONDUCT.md integration.md DEPLOYMENT.md .github/workflows/verify.yml""".split()
@@ -166,6 +179,6 @@ with zipfile.ZipFile(out/"source.zip","w",zipfile.ZIP_DEFLATED) as archive:
         archive.write(thumb,"thumbs/"+thumb.name)
     for name in sources:
         archive.write(root/name,name)
-    for name in ("agents","bundles","competitivetiers","contenttiers","maps","patches","status","version","weapons"):
+    for name in ("agents","buddies","bundles","competitivetiers","contenttiers","maps","patches","status","version","weapons"):
         archive.write(root/"data"/(name+".json"),"data/"+name+".json")
 print(f"{len(cards)} skin records, {len(urls)} pages")
