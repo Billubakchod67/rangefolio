@@ -17,6 +17,10 @@ async function collections() {
       const r = index.get(key);
       const li = node("li", describe(r) + (compare ? " · " + r.levels + " level(s), " + r.variants + " variant(s)" : ""));
       li.dataset.item = key;
+      if (id !== "inventory" && r.art) {
+        const image = node("img");
+        image.src=r.art;image.alt=r.name;image.loading="lazy";li.append(image);
+      }
       if (compare && r.video) {
         const video=document.createElement("video");
         video.controls=true;video.preload="none";video.src=r.video;
@@ -30,6 +34,10 @@ async function collections() {
       }
       return li;
     }));
+    if (!ids.length && ["wishes","dreams","comparison","loadout"].includes(id)) {
+      const empty=node("li",id==="loadout"?"Draw a loadout to see your picks.":"Find a skin in the database to start.");
+      empty.className="empty";el(id).append(empty);
+    }
   }
   if (el("shared")) {
     const input = location.hash.slice(1).split(",");
@@ -40,7 +48,7 @@ async function collections() {
   }
   const state = {wishes: [], dreams: [], comparison: []};
   let inventory = null;
-  for (const name of ["wishes","dreams"]) {
+  for (const name of ["wishes","dreams","comparison"]) {
     try {
       state[name] = snapshot(new SnapshotFile(localStorage.getItem("rf-"+name)),known).items;
     } catch {}
@@ -50,10 +58,20 @@ async function collections() {
       state[name] = state[name].filter(id => id !== key);
       save(name);
     },name === "comparison");
+    const selected=state.dreams.map(id=>index.get(id));
+    const priced=selected.filter(r=>r.price!=null);
+    const weaponCount=new Set(rows.map(r=>r.weapon)).size;
+    const represented=new Set(selected.map(r=>r.weapon)).size;
+    el("metric-wishes").textContent=state.wishes.length;
+    el("metric-dreams").textContent=state.dreams.length;
+    el("metric-vp").textContent=priced.reduce((sum,r)=>sum+r.price,0).toLocaleString()+" VP";
+    el("collection-progress").max=weaponCount;
+    el("collection-progress").value=represented;
+    el("progress-copy").textContent=represented+" of "+weaponCount+" weapon types · "+priced.length+" of "+selected.length+" skins priced";
   }
   function save(name) {
     el("url").replaceChildren();
-    if (name !== "comparison") {
+    {
       try { localStorage.setItem("rf-"+name,JSON.stringify({version:1,items:state[name]})); }
       catch { el("message").textContent = "Browser storage unavailable. Changes last for this visit."; }
     }
@@ -87,7 +105,7 @@ async function collections() {
   };
   el("erase").onclick = () => {
     for (const key of Object.keys(state)) state[key] = [];
-    for (const key of ["wishes","dreams"]) localStorage.removeItem("rf-"+key);
+    for (const key of ["wishes","dreams","comparison"]) localStorage.removeItem("rf-"+key);
     inventory = null; el("file").value = ""; el("export").disabled = true;
     for (const key of ["inventory","loadout","url","valuation"]) el(key).replaceChildren();
     el("message").textContent = "Collections cleared.";
@@ -101,7 +119,12 @@ async function collections() {
       if (!file || file.size > 100000) throw Error();
       const clean = snapshot(new SnapshotFile(await file.text()),known);
       if (el("file").files[0] !== file) return;
+      showInventory(clean);
+    } catch { el("message").textContent = "File rejected. Use a version 1 Rangefolio snapshot with catalog IDs only."; }
+  };
+  function showInventory(clean) {
       inventory = clean;
+      el("consent").checked=false;
       list("inventory",inventory.items);
       const inputs = [];
       function valueInventory() {
@@ -121,7 +144,10 @@ async function collections() {
       }
       valueInventory(); el("export").disabled = false;
       el("message").textContent = inventory.items.length + " self-reported cosmetic IDs loaded.";
-    } catch { el("message").textContent = "File rejected. Use a version 1 Rangefolio snapshot with catalog IDs only."; }
+  }
+  el("use-dream").onclick=()=>{
+    if(!state.dreams.length){el("message").textContent="Add a skin to the dream collection first.";return;}
+    showInventory({version:1,items:[...state.dreams]});
   };
   el("export").onclick = () => {
     if (!inventory) return;
@@ -152,9 +178,21 @@ if (el("mouse")) {
     const length=val("length"), gap=val("gap");
     el("code").value=["0;P;c",color,"h;0;0l",length,"0t;1;0o",gap,"0a;1;0m;0;0f;0;1b;0"].join(";");
     const ctx=el("reticle").getContext("2d");
-    ctx.fillStyle="#202930";ctx.fillRect(0,0,160,90);ctx.fillStyle=paint;
+    const [wall,floor,marker]={
+      range:["#29364e","#151c2f","#647ba1"],
+      shadow:["#101720","#202a3a","#475c70"],
+      stone:["#985f4c","#b8866e","#d3a18e"]
+    }[el("reticle-bg").value];
+    ctx.fillStyle=wall;ctx.fillRect(0,0,320,180);
+    ctx.fillStyle=floor;ctx.fillRect(0,116,320,64);
+    ctx.strokeStyle=marker;ctx.lineWidth=1;
+    for(const x of [0,64,128,192,256,320]) {
+      ctx.beginPath();ctx.moveTo(160,116);ctx.lineTo(x,180);ctx.stroke();
+    }
+    ctx.strokeRect(87,35,146,81);
+    ctx.fillStyle=paint;
     for (const start of [-gap-length,gap]) {
-      ctx.fillRect(80+start*2,44,length*2,2);ctx.fillRect(79,45+start*2,2,length*2);
+      ctx.fillRect(160+start*2,89,length*2,2);ctx.fillRect(159,90+start*2,2,length*2);
     }
   }
   el("preset").onchange=()=>{

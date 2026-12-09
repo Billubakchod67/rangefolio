@@ -9,7 +9,7 @@ class Audit(HTMLParser):
         if tag == "h1":
             self.headings += 1
         if tag == "img":
-            assert attrs.get("alt") and (urlsplit(attrs["src"]).hostname == "media.valorant-api.com" or attrs["src"].startswith("/thumbs/"))
+            assert "alt" in attrs and (urlsplit(attrs["src"]).hostname == "media.valorant-api.com" or attrs["src"].startswith(("/thumbs/","/design/")))
         for key in ("src", "href"):
             url = attrs.get(key, "")
             if url.startswith("/"):

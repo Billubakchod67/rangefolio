@@ -14,10 +14,10 @@ try{
  const page=await browser.newPage();const go=p=>page.goto(origin+p,{waitUntil:"domcontentloaded"});
  const client=await page.createCDPSession();await client.send("Page.setDownloadBehavior",{behavior:"allow",downloadPath:temp});
  await go("/skins/");await page.type("#global-search","Oni Phantom");await page.waitForSelector("#global-results a");assert.match(await page.$eval("#global-results",n=>n.textContent),/Oni Phantom/);
- await page.type("#collection","Oni");await page.select("#cost-filter","1775");await page.select("#animation","1");
+ await page.$eval(".filter-advanced",el=>{el.open=true;});await page.type("#collection","Oni");await page.select("#cost-filter","1775");await page.select("#animation","1");
  await page.waitForFunction(()=>document.querySelector("#count").textContent.includes("matching skins"));
  assert((await page.$$eval("#skin-results strong",nodes=>nodes.map(n=>n.textContent))).includes("Oni Phantom"));
- await go("/dashboard/");await page.waitForSelector("#pick option");
+ await go("/dashboard/");await page.waitForSelector("#pick option");await page.$eval("#pick",n=>{n.closest("details").open=true;});
  const ids=[];
  for(const name of ["Oni Phantom","Prime Vandal"]){
    await page.$eval("#search",(n,name)=>{n.value=name;n.dispatchEvent(new Event("input"));},name);

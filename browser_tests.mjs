@@ -18,7 +18,7 @@ try {
     assert.deepEqual(violations,[],path); console.log(path,"axe",JSON.stringify(violations));
   }
   await go("/dashboard/");
-  await page.waitForSelector("#pick option");
+  await page.waitForSelector("#pick option");await page.$eval("#pick",n=>{n.closest("details").open=true;});
   const id=await page.$eval("#pick",n=>n.value);
   const file=await page.$("#file");
   await file.uploadFile();
@@ -34,8 +34,8 @@ try {
   await page.click("#roll"); assert(await page.$$eval("#loadout li",x=>x.length>10));
   await page.click("#share"); const link=await page.$eval("#url a",a=>a.href);
   await page.goto(link);await page.waitForSelector("#shared li");
-  await go("/dashboard/");await page.waitForSelector("#wishes li");await page.click("#erase");
-  assert.equal(await page.$$eval("#dreams li",x=>x.length),0);
+  await go("/dashboard/");await page.waitForSelector("#wishes li");await page.$eval("#erase",n=>{n.closest("details").open=true;});await page.click("#erase");
+  assert.equal(await page.$$eval("#dreams [data-item]",x=>x.length),0);
   await go("/tools/");assert.match(await page.$eval("#mouse",n=>n.textContent),/320.00 eDPI/);
   await page.type("#xp","1000");await page.type("#days","3");assert.match(await page.$eval("#pace",n=>n.textContent),/334 XP/);
   await page.type("#needed","1500");await page.type("#pack","1000");await page.type("#cost","10");assert.match(await page.$eval("#purchase",n=>n.textContent),/2 pack/);

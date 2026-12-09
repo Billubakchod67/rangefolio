@@ -5,3 +5,6 @@ Added planning tools, snapshot interchange, shareable profiles, anonymous rating
 
 ## Local public-beta release candidate
 Added global search, price and animation filters, collection previews and recovery files. Added original bundle costs and source-backed skin pricing. Added social metadata, deployment automation preparation, a developer application and multi-route release tests. External publication remains pending.
+
+## Rangefolio visual redesign
+Rebuilt the navigation, homepage, catalog cards, skin detail, locker and player tools. Added visual manual building, previews, comparison shortcuts, progress and rank art. Existing Riot ownership verification and production storage are preserved.
