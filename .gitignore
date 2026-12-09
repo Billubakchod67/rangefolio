@@ -6,3 +6,9 @@ __pycache__/
 private/
 tmp*/
 *.sqlite*
+
+.wrangler/
+.env.production*
+wrangler.local.*
+
+/wrangler.toml

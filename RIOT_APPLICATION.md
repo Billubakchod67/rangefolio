@@ -12,3 +12,16 @@ The player initiates every connection. An approved native flow would retain Riot
 The current server stores published cosmetic IDs, hashed deletion keys and aggregated feedback. No Riot passwords, cookies, tokens or identifiers enter the service. No real-time opponent information, match assistance, game automation, equipment changes, memory access, Vanguard interaction or private store tracking is part of the product. We will keep live retrieval disabled until authorized and independently validated.
 ## Evidence and review route
 See integration.md for the five community references and their limits. Official policy: https://developer.riotgames.com/docs/valorant . Submit privately through the Riot Developer Portal. No application has been submitted.
+
+## Portal submission fields
+- Product name: Rangefolio
+- Game: VALORANT
+- Request: Production application registration and guidance on authorization for an optional owned-cosmetics integration. Request production RSO only if Riot confirms the approved workflow.
+- Product category: Web application, with an optional Windows companion under review.
+- Product URL: use the final production HTTPS origin and provide /start/, /inventory-checker/, /connect/, /privacy/, /terms/ and /security/ as review URLs.
+- Public source: https://github.com/saadjiskani1/rangefolio
+- Contact: use the project maintainer's verified email and Riot Developer Portal account.
+- Monetization: none. All user features remain free and application code is AGPL-3.0-only.
+- API access currently used for player inventory: none. Request no entitlement scopes or callbacks until Riot identifies a supported integration. When enabled, the approved scopes, redirect URLs and review test flow must be recorded in this application.
+- Ownership: after submission, use the exact text from the portal as RIOT_SITE_VERIFICATION in the private deployment environment. Confirm HTTPS /riot.txt returns those bytes, verify in the portal and remove that file in a follow-up deployment.
+- Provide the current hosted demo and, if useful, the synthetic capture examples in release/screens. Distinguish a self-reported test collection from an authorized live connection.
