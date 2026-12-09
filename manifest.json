@@ -1,0 +1,1 @@
+{"name": "Rangefolio", "short_name": "Rangefolio", "start_url": "/tools/", "display": "standalone", "background_color": "#111517", "theme_color": "#111517", "icons": [{"src": "/icon192.png", "sizes": "192x192", "type": "image/png"}, {"src": "/icon512.png", "sizes": "512x512", "type": "image/png"}]}

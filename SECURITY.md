@@ -1,0 +1,2 @@
+No Riot credentials or tokens are accepted. Do not attach secrets or account identifiers to reports. Until a private maintainer contact is configured, keep vulnerability details private. A public deployment needs a verified private reporting channel. The static origin must enforce _headers and HTTPS.
+The optional community API accepts a closed schema of catalog IDs and numeric ratings. Only deletion-key hashes are stored. Use HTTPS and edge throttling when hosting publicly. Never share management keys or commit private/.

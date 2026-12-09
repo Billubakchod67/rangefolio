@@ -1,0 +1,8 @@
+public/
+tools/
+__pycache__/
+.env
+
+private/
+tmp*/
+*.sqlite*

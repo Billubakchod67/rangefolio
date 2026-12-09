@@ -1,0 +1,1 @@
+Treat contributors respectfully. Harassment, publishing private information and threats are unacceptable. Maintainers may remove abusive content.

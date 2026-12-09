@@ -1,0 +1,1 @@
+Build with Python, run verify.py after build.py and describe the source for every new data field. Keep account integrations disabled until authorized and tested.
